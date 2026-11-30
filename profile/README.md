@@ -1,39 +1,40 @@
 # Mind
 
-**Mind is a grounded, multi-tenant "chat with your sources" learning platform.** Users upload documents or ingest links, ask questions, and receive streamed answers grounded in their own materials with citations.
+**Mind is a grounded, multi-tenant AI knowledge platform.** It helps individuals and teams collect trusted sources, ask questions with verifiable citations, synthesize understanding, and turn evidence into notes, study materials, briefings, and reusable knowledge assets.
 
-Mind is inspired by source-grounded learning tools such as NotebookLM, while being engineered as a multi-tenant product with workspaces, role-based sharing, plan entitlements, privacy controls, and explicit operational boundaries.
+## What we are building
 
-## Product capabilities
+Mind is designed around a simple chain of value:
 
-- **Workspaces and collaboration** — workspace-scoped tenancy with owner, editor, and viewer roles; invitations, ownership transfer, archiving, and restore flows.
-- **Source ingestion** — PDF, DOCX, PPTX, text, and URL ingestion with extraction, OCR, chunking, embedding, indexing, retries, and user-visible status events.
-- **Grounded retrieval and chat** — hybrid retrieval over pgvector and full-text search with reranking, followed by streamed answers with source citations.
-- **Notes and study artifacts** — notes, save-to-note flows, summaries, flashcards, quizzes, and mind maps generated from selected source material.
-- **Audio briefings** — generated briefing scripts, text-to-speech synthesis, audio stitching, and citation metadata.
-- **Plans, quotas, and billing** — plan quotas, usage reservations and ledger entries, subscriptions, webhook processing, and Stripe, VNPay, and SePay integrations.
-- **Privacy and compliance workflows** — audit trails, retention policy enforcement, account data export, deletion verification, and tombstone cleanup.
+**Trusted sources → cited answers → useful insights → reusable knowledge assets**
 
-## Architecture
+The product prioritizes evidence traceability over plausible-sounding generation. Users can see what an answer is based on, open citations in context, understand processing states, and control workspace access and data lifecycle.
 
-The implementation is coordinated through the meta-repository [`mind-lm/mind`](https://github.com/mind-lm/mind), a pnpm + Turborepo workspace that pins the main implementation repositories as versioned git submodules.
+## Repository fleet
 
 | Repository | Role |
-| --- | --- |
-| [`mind-lm/mind`](https://github.com/mind-lm/mind) | Meta-repository: workspace orchestration, submodule pins, local infrastructure, specifications, root tooling, and the operations console application. |
-| [`mind-lm/mind-api`](https://github.com/mind-lm/mind-api) | NestJS modular monolith and the product's only end-user HTTP/SSE surface; owns API modules, platform ports and adapters, Prisma schema, and migrations. |
-| [`mind-lm/mind-workers`](https://github.com/mind-lm/mind-workers) | BullMQ worker deployable for ingestion, parsing, OCR, embeddings, artifact generation, briefings, billing workflows, cleanup, and metrics jobs. |
-| [`mind-lm/mind-web`](https://github.com/mind-lm/mind-web) | React single-page application for the product experience. |
-| [`mind-lm/mind-shared`](https://github.com/mind-lm/mind-shared) | Contract package containing zod schemas, enums, queue names, payload definitions, shared types, and browser-safe helpers. |
+|---|---|
+| `mind` | Workspace meta-repo: specifications, architecture documentation, Docker development stack, shared tooling, and submodule pins |
+| `mind-api` | NestJS modular monolith exposing the HTTP/SSE API for identity, workspaces, sources, retrieval, grounded chat, notes, studio, billing, privacy, and admin operations |
+| `mind-workers` | BullMQ workers for ingestion, document/media processing, chunking, embedding, generation, briefing, billing, retention, and privacy jobs |
+| `mind-web` | React/Vite user client for workspace, source, chat, citation, notes, studio, briefing, and billing experiences |
+| `mind-shared` | Shared zod schemas, TypeScript types, constants, queue names, job payloads, and API wire contracts |
 
-The platform is built around Postgres with pgvector, Redis and BullMQ, MinIO/S3-compatible object storage, provisioned Kafka infrastructure, and OpenTelemetry-oriented observability. Long-running and CPU-intensive work is isolated in workers; the API enqueues work after commit and streams status back to clients.
+Most product repositories are currently private while the platform is under active development.
 
-## Development philosophy
+## Engineering principles
 
-- **Spec-driven development** — feature work is framed by written specifications, plans, and task breakdowns before implementation.
-- **Hexagonal backend boundaries** — backend modules separate domain, application, infrastructure, and transport concerns; external capabilities sit behind ports and adapters.
-- **Contract-first integration** — HTTP, queue, event, and telemetry shapes are shared as versioned zod contracts, with producer and consumer changes coordinated together.
-- **Tenancy and security as defaults** — workspace authorization is enforced at boundaries and re-validated by asynchronous consumers.
-- **Layered verification** — linting, typechecking, builds, unit tests, adapter integration tests, end-to-end tests, and AI regression evaluations are treated as release-quality signals rather than optional extras.
+- **Spec-driven development** — business rules and acceptance criteria are specified before implementation.
+- **Grounded AI** — retrieval, citation, abstention, evaluation, and cost controls are product requirements, not afterthoughts.
+- **Explicit boundaries** — API, workers, frontend, and shared contracts have clear ownership; admin and user API audiences are separated deliberately.
+- **Local-first verification** — lint, typecheck, unit/integration tests, Docker health checks, and targeted end-to-end validation are run locally and recorded in pull requests.
+- **Security and privacy by default** — tenant isolation, least-privilege access, secret hygiene, retention, export, and deletion are treated as core behavior.
+- **Bilingual product thinking** — English and Vietnamese are first-class documentation and product languages.
 
-The implementation repositories are currently private while the product is under active development. This profile is the public window into the system's architecture and engineering standards.
+## Development documentation
+
+Architecture, feature, operations, and troubleshooting guides live in the workspace repository under `docs/guides/` with English and Vietnamese editions. Agent-facing engineering standards live in `AGENTS.md` and `.devin/skills/` across the workspace.
+
+## Contact
+
+Public contact: [dang.nguyen.it@outlook.com](mailto:dang.nguyen.it@outlook.com)
