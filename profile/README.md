@@ -21,6 +21,7 @@ The product prioritizes evidence traceability over plausible-sounding generation
 - **Billing & monetization** — plans, subscriptions, usage quotas with ops-side overrides, invoices, and provider webhooks.
 - **Enterprise** — organization provisioning, SSO (OIDC) configuration and enforcement, org-scoped audit.
 - **Privacy & compliance** — account data export, retention policies, deletion reports, and audit events.
+- **Operations console** — least-privilege operator roles, platform health visibility, billing/webhook/API-key abuse workflows, workspace and organization support operations, and mandatory audit attribution.
 - **Discovery & onboarding** — workspace-scoped global search (command palette), first-run milestone checklists, keyboard shortcuts.
 - **Bilingual** — English and Vietnamese are first-class UI, documentation, and transactional-email languages.
 
@@ -28,12 +29,12 @@ The product prioritizes evidence traceability over plausible-sounding generation
 
 | Repository | Role |
 |---|---|
-| `mind` | Workspace meta-repo: specifications, architecture documentation, Docker development stack, shared tooling, the parent-owned `apps/web-admin` ops console, and submodule pins |
+| `mind` | Workspace meta-repo: specifications, architecture documentation, Docker development stack, shared tooling, parent-owned platform/test infrastructure, the `apps/web-admin` ops console, and submodule pins |
 | `mind-api` | NestJS modular monolith exposing the HTTP/SSE API for identity, workspaces, sources, retrieval, grounded chat, notes, studio, billing, privacy, enterprise SSO, and admin operations; owns the Prisma schema and migrations |
 | `mind-workers` | BullMQ workers for ingestion, document/media processing, chunking, embedding, generation, briefing, billing, retention, privacy, and connector jobs |
 | `mind-web` | React/Vite user client for workspace, source, chat, citation, notes, studio, briefing, billing, and discovery experiences |
 | `mind-shared` | Shared zod schemas, TypeScript types, constants, queue names, job payloads, and API wire contracts |
-| `mind-admin` *(inside `mind`)* | Internal operations console (`apps/web-admin`) — admin auth, org provisioning, quota overrides, billing, privacy reports, and observability dashboards |
+| `apps/web-admin` *(inside `mind`)* | Internal operations console — operator lifecycle, user/workspace/organization support, billing reconciliation and abuse operations, platform visibility, privacy reports, and audit-aware admin workflows |
 
 Most product repositories are currently private while the platform is under active development.
 
@@ -42,7 +43,7 @@ Most product repositories are currently private while the platform is under acti
 - **Spec-driven development** — business rules and acceptance criteria are specified before implementation (`specs/` + Spec Kit).
 - **Grounded AI** — retrieval, citation, abstention, evaluation, and cost controls are product requirements, not afterthoughts.
 - **Explicit boundaries** — API, workers, frontend, and shared contracts have clear ownership; admin and user API audiences are separated deliberately (`aud=web-admin` vs user JWT).
-- **Local-first verification** — lint, typecheck, unit/integration tests, Docker health checks, and Playwright end-to-end runs are executed locally and recorded in pull requests; CI is manual-trigger.
+- **Local-first verification** — lint, typecheck, unit/integration tests, coverage ratchets, Docker health checks, Playwright end-to-end runs, AI evals, and local hermetic k6 performance gates are executed locally and recorded in pull requests; CI is manual-trigger.
 - **Security and privacy by default** — tenant isolation, least-privilege access, secret hygiene, retention, export, and deletion are treated as core behavior.
 - **Bilingual product thinking** — English and Vietnamese are first-class documentation and product languages; `docs/guides/{en,vi}` are enforced file-for-file mirrors.
 
